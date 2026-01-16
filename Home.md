@@ -121,10 +121,16 @@ Regla del **Rango Intercuartílico (IQR)**.
 
 ## 4.2 Visualizaciones
 
-- Histogramas.
-- Diagramas de caja (boxplots).
-- Gráficos de dispersión.
-- Matrices de correlación.
+<img width="898" height="721" alt="runtime_hist" src="https://github.com/user-attachments/assets/02fa53e2-083e-4bd3-9c0e-e98af429b035" />
+
+
+<img width="912" height="692" alt="runtime_box" src="https://github.com/user-attachments/assets/37bcb4ac-ceff-402e-90be-b167450fa799" />
+
+
+<img width="915" height="766" alt="corr_matrix" src="https://github.com/user-attachments/assets/43f2c1ec-4574-416f-b779-0c6aebbd212f" />
+
+
+<img width="884" height="721" alt="budget_vs_revenue" src="https://github.com/user-attachments/assets/f5b270b6-e2ed-4e8f-aa4e-33a71b2a602b" />
 
 ---
 
