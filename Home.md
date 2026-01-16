@@ -5,20 +5,6 @@
 
 ---
 
-## Contenido
-
-* [[Objetivo](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#objetivo)](#objetivo)
-* [[Definición de EDA](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#1-definici%C3%B3n-de-eda)](#1-definición-de-eda)
-* [[Objetivos del EDA](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#2-objetivos-del-eda)](#2-objetivos-del-eda)
-* [[Fases del EDA](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#3-fases-del-eda-flujo-general)](#3-fases-del-eda-flujo-general)
-* [[Limpieza de Datos](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#4-limpieza-de-datos--los-6-pasos)](#4-limpieza-de-datos--los-6-pasos)
-* [[Herramientas del EDA](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#5-herramientas-del-eda-estad%C3%ADstica-descriptiva-y-visualizaci%C3%B3n)](#5-herramientas-del-eda-estadística-descriptiva-y-visualización)
-* [[Caso Práctico por Fases](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#6-caso-pr%C3%A1ctico-por-fases-aplicaci%C3%B3n-al-dataset-de-movies)](#6-caso-práctico-por-fases-aplicación-al-dataset-de-movies)
-* [[Uso de IA](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#7-uso-de-herramientas-ia-gemini-y-julius)](#7-uso-de-herramientas-ia-gemini-y-julius)
-* [[Entregables](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#8-entregables-sugeridos)](#8-entregables-sugeridos)
-* [[Buenas Prácticas](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#9-buenas-pr%C3%A1cticas-y-recomendaciones-finales)](#9-buenas-prácticas-y-recomendaciones-finales)
-* [[Referencias](https://chatgpt.com/c/696aa0a7-4f94-832b-9424-0095d56d7e9d#10-referencias-apa-7)](#10-referencias-apa-7)
-
 ## Objetivo
 
 Investigar y documentar el Análisis Exploratorio de Datos (EDA), con énfasis en la limpieza de datos, y mostrar cómo herramientas de IA (ej. Gemini, Julius) pueden optimizar cada fase. Este documento está pensado como un README/wiki que explica pasos, ejemplos prácticos y entregables para el dataset de películas.
@@ -54,7 +40,6 @@ Investigar y documentar el Análisis Exploratorio de Datos (EDA), con énfasis e
 5. Preparación final (features, encoding, escalado).
 6. Documentación y entrega (capturas, notebook, README).
 
-> Este README documenta especialmente la **fase 2: Limpieza de Datos**.
 
 ---
 
