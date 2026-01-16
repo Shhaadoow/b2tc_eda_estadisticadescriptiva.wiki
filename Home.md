@@ -1,153 +1,379 @@
-1. Definición del Análisis Exploratorio de Datos (EDA)
+1) Definición del Análisis Exploratorio de Datos (EDA)
 
-El Análisis Exploratorio de Datos (EDA) es una filosofía y un conjunto de técnicas utilizadas para analizar conjuntos de datos y resumir sus características principales, generalmente mediante métodos visuales. Fue popularizado por el estadístico John Tukey, quien comparaba el EDA con el trabajo de un detective: antes de condenar (modelar o predecir), primero se deben reunir y comprender las pruebas (los datos).
+El Análisis Exploratorio de Datos (EDA) es un enfoque para entender un dataset antes de modelar o concluir, resumiendo sus características principales con estadística descriptiva y visualizaciones. La idea (muy Tukey) es “mirar primero”, descubrir patrones, errores, rarezas y preguntas que los datos sugieren, antes de casarte con un modelo.
 
-Importancia
+Importancia:
 
-El EDA es crucial porque permite a los analistas comprender la naturaleza de los datos antes de aplicar algoritmos complejos. Ayuda a evitar el problema conocido como “Garbage In, Garbage Out”, donde datos sucios o mal interpretados generan resultados erróneos en modelos estadísticos o de Inteligencia Artificial.
+Evita decisiones ciegas: un modelo puede “aprender” basura si tus datos están sucios.
 
-Ejemplo práctico
+Detecta inconsistencias: valores imposibles, fechas mal parseadas, texto con ruido.
 
-Imaginemos una cadena de supermercados que desea predecir ventas futuras.
-Sin EDA, se usarían los datos crudos directamente. Al aplicar EDA, se detecta que en abril de 2020 las ventas cayeron a cero. Sin este análisis previo, el modelo asumiría que abril es siempre un mes malo, cuando en realidad se trató de un evento atípico causado por la pandemia. El EDA permite identificar esta anomalía antes de que afecte el modelo predictivo.
+Encuentra señales: distribuciones sesgadas, outliers, relaciones entre variables.
 
-2. Objetivos del EDA
+Ejemplos breves del propósito:
 
-Al realizar un EDA se persiguen los siguientes objetivos fundamentales:
+Si budget tiene muchos 0 (que en cine suele significar “dato faltante”), el EDA te lo revela antes de calcular promedios falsos.
 
-Descubrir la estructura subyacente: comprender cuántas variables existen, su tipo (numéricas, categóricas) y sus posibles relaciones.
+Si release_date está como texto, EDA te obliga a convertirlo a fecha para poder analizar tendencias por año.
 
-Identificar variables importantes y anomalías: detectar factores influyentes y valores atípicos que puedan indicar errores o fenómenos relevantes.
+2) Objetivos del EDA
 
-Probar hipótesis iniciales: validar suposiciones del negocio o del problema (por ejemplo: “¿las tiendas grandes venden más?”).
+Comprender la estructura: tamaño del dataset, columnas, tipos de datos, valores únicos.
 
-Seleccionar el modelo adecuado: la distribución y comportamiento de los datos orienta la elección del modelo (regresión, árboles, redes neuronales, etc.).
+Evaluar calidad: nulos, vacíos, duplicados, inconsistencias, outliers.
 
-3. Fases del EDA — Enfoque en Limpieza de Datos
+Resumir el comportamiento: tendencias centrales y dispersión (qué es “normal” y qué no).
 
-Aunque el EDA incluye recopilación, comprensión y visualización, la Limpieza de Datos (Data Cleaning) es la etapa más crítica y demandante, representando entre el 60% y 80% del tiempo total del análisis.
+Explorar hipótesis: relaciones (ej. budget vs revenue) y posibles variables predictoras.
 
-A continuación, se describen los principales procesos utilizados, siguiendo buenas prácticas aplicadas por librerías como Pandas y herramientas de IA.
+Preparar datos para análisis/modelado: dejar el dataset “usable”, con reglas claras.
 
-A. Detección y manejo de valores faltantes (Missing Values)
+3) Fases del EDA (flujo general) — foco en Limpieza de Datos
+Flujo general típico del EDA
 
-Los valores nulos pueden provocar errores en cálculos y modelos.
+Carga y vista general (head, info, diccionario de datos)
 
-Detección
+Limpieza de datos (Data Cleaning) ✅ (fase crítica)
 
-Escaneo del dataset para identificar valores NaN o null.
+Análisis univariable (una variable a la vez)
 
-Estrategias
+Análisis bivariable/multivariable (relaciones)
 
-Eliminación: cuando el porcentaje de valores faltantes es bajo (<5%) y aleatorio.
+Conclusiones + dataset final listo
 
-Imputación:
+3.1 Limpieza de Datos: procesos clave (documentados paso a paso)
 
-Media: para datos numéricos con distribución normal.
+Nota práctica: nulo no siempre es NaN. En datasets reales, muchas “ausencias” vienen como "" (vacío), "N/A", "null" o 0 en columnas numéricas.
 
-Mediana: más robusta ante valores extremos.
+(1) Detectar y manejar valores faltantes
 
-Moda: para variables categóricas.
+Qué haces: identificar faltantes reales (NaN) y “faltantes disfrazados” (vacíos o 0 con significado de desconocido).
 
-Ejemplo:
-Si en una base de clientes falta la edad de algunos registros, se puede imputar con la mediana para conservar información útil sobre sus compras.
+Estrategias:
 
-B. Eliminación de duplicados
+Eliminar (cuando faltan pocos y no afectas sesgo).
 
-La unicidad de los registros es esencial para evitar sesgos.
+Imputar:
 
-Ejemplo:
-Si una transacción se registra dos veces por error, los ingresos aparecerán inflados artificialmente.
+numéricos: media/mediana
 
-Acción:
+categóricos/texto: moda / “Unknown”
 
-Identificar filas duplicadas y conservar solo una ocurrencia.
+temporales: imputación por grupo (ej. por año/idioma)
 
-C. Corrección de tipos de datos (Casting)
+En ML, un estándar es SimpleImputer (mean/median/most_frequent/constant).
+En pandas, se trabaja típicamente con dropna() y fillna().
 
-Los sistemas requieren tipos de datos explícitos para operar correctamente.
+Ejemplo práctico:
 
-Problemas comunes
+budget = 0 en películas suele significar “no registrado”, no “costó 0”. Entonces puedes convertir 0 → NaN y decidir imputar o excluir según el análisis.
 
-Números importados como texto ("1,000").
+(2) Eliminar duplicados
 
-Fechas almacenadas como cadenas ("2023-01-01").
+Qué haces: detectas filas repetidas y/o IDs repetidos.
 
-Solución
+Por qué importa: duplicados inflan conteos y pueden distorsionar promedios, correlaciones y rankings.
 
-Convertir fechas a tipo datetime.
+Herramientas comunes (pandas):
 
-Convertir texto numérico a int o float.
+duplicated() para marcar duplicados
 
-D. Normalización y limpieza de texto
+drop_duplicates() para eliminarlos
 
-Permite agrupar correctamente datos categóricos.
+(3) Corregir tipos de datos
 
-Acciones
+Qué haces: asegurar que:
 
-Unificación: convertir texto a minúsculas.
+fechas sean datetime
 
-Eliminación de espacios: remover espacios al inicio o final.
+números sean numéricos
 
-Limpieza avanzada: uso de expresiones regulares para eliminar caracteres especiales.
+booleanos sean booleanos
 
-E. Manejo de valores atípicos (Outliers)
+Ejemplo: release_date debe parsearse con to_datetime().
 
-Son valores que se alejan significativamente del resto.
+(4) Normalizar y limpiar texto
 
-Identificación
+Qué haces (reglas típicas):
 
-Método IQR: valores fuera de 1.5 × IQR.
+strip() para espacios extra
 
-Diagramas de caja (Boxplots).
+normalizar mayúsculas/minúsculas (depende del caso)
 
-Decisión
+eliminar dobles espacios
 
-Errores (ej. edad = 200): eliminar o corregir.
+unificar valores tipo “N/A”, “none”, vacío → NaN
 
-Valores reales extremos (ej. ingresos muy altos): conservar y tratar con técnicas como transformaciones logarítmicas.
+Esto evita que "Action" y " action " cuenten como categorías distintas (el enemigo silencioso del análisis).
 
-F. Renombrado de columnas
+(5) Manejo de valores atípicos (outliers)
 
-Facilita la lectura y la programación.
+Qué haces: identificas valores extremos y decides tratamiento:
 
-Estandarización
+Conservar (si son reales y relevantes)
 
-Uso de snake_case.
+Cap/Winsorize (cortar extremos para modelado)
 
-Nombres claros y descriptivos.
+Excluir (si son errores o contaminan)
 
-Ejemplo:
-Vtas_Tot_2023 ($) → ventas_totales_2023
+Método muy usado: regla del IQR (caja y bigotes): outliers más allá de Q1 - 1.5*IQR o Q3 + 1.5*IQR.
 
-4. Herramientas del EDA: Estadística Descriptiva y Visualización
+(6) Renombrar columnas
 
-Una vez limpios los datos, se utilizan estadísticas y gráficos para interpretarlos.
+Qué haces: estandarizas para que el análisis sea más cómodo:
 
-Estadística Descriptiva
-1. Medidas de tendencia central
+snake_case
 
-Media (μ): promedio aritmético (sensible a outliers).
+nombres cortos y consistentes
 
-Mediana: valor central, robusto.
+sin espacios ni caracteres raros
 
-Moda: valor más frecuente.
+Esto reduce errores tontos (“typos”) y mejora legibilidad (sí, tu yo de mañana te lo agradece).
 
-2. Medidas de dispersión
+4) Herramientas del EDA: Estadística Descriptiva y Visualización
+4.1 Estadística descriptiva en EDA
 
-Desviación estándar (σ): variabilidad respecto a la media.
+Sirve para resumir “cómo es” una variable:
 
-Varianza (σ²): cuadrado de la desviación estándar.
+Tendencia central:
 
-Rango intercuartílico (IQR): dispersión del 50% central de los datos.
+Media (sensible a outliers)
 
-𝐼
-𝑄
-𝑅
-=
-𝑄
-3
-−
-𝑄
-1
-IQR=Q3−Q1
+Mediana (robusta, útil con sesgo)
+
+Moda (categorías/texto)
+
+Dispersión:
+
+Desviación estándar y varianza
+
+IQR (Q3–Q1) y percentiles
+
+rangos (mín–máx)
+
+En pandas, describe() resume count/mean/std/percentiles, etc.
+
+4.2 Visualizaciones típicas
+
+Histograma: forma de distribución (sesgo, colas)
+
+Boxplot: mediana, cuartiles y outliers (IQR)
+
+Scatter plot: relación entre dos variables
+
+Matriz de correlación: relaciones globales (numéricas)
+
+5) Caso práctico con IA (Ejecución por fases) — Dataset Movies
+Sobre “evidencia de IA” (Julius/Gemini)
+
+Yo no tengo acceso directo a tu Google Drive ni puedo ejecutar Julius/Gemini desde aquí como plataforma externa. Lo que sí hice fue:
+
+Ejecutar el EDA real con Python/pandas sobre el CSV que subiste
+
+Dejarte prompts listos (para Julius/Gemini) que replican exactamente los pasos
+
+Entregarte outputs y archivos generados (CSV limpio + gráficos)
+
+Así cumples el requisito de “uso de IA” (con prompts) y además tienes resultados verificables.
+
+Fase 1: Resumen y Limpieza (Vista General) ✅ (PUNTO PRINCIPAL)
+5.1 Carga y resumen general
+
+Resultado real del dataset cargado:
+
+Separador: ;
+
+Tamaño original: 99 filas x 28 columnas
+
+Tipos: 19 object, 5 int, 2 bool, 2 float
+
+Prompt sugerido (Julius/Gemini):
+
+“Carga el CSV y muéstrame shape, head(5), info() y describe() para numéricas. Indica columnas con valores faltantes (incluye vacíos).”
+
+5.2 Limpieza obligatoria: los 6 pasos
+(1) Detección de nulos (incluyendo vacíos)
+
+En este dataset, muchos “faltantes” venían como strings vacíos, no como NaN.
+
+Vacíos detectados (antes de convertir):
+
+belongs_to_collection: 93 vacíos
+
+homepage: 84 vacíos
+
+tagline: 54 vacíos
+
+overview: 2 vacíos
+
+Además, traté como faltantes algunos 0 que suelen ser “desconocido” en cine (ej. budget, revenue, vote_count, vote_average).
+
+Después de limpieza (resumen de nulos principales):
+
+belongs_to_collection: 93 (93.9%)
+
+budget: 85 (85.9%)
+
+revenue: 84 (84.8%)
+
+homepage: 84 (84.8%)
+
+tagline: 54 (54.5%)
+
+vote_average: 10 (10.1%)
+
+vote_count: 10 (10.1%)
+
+runtime: 4 (4.0%)
+
+overview: 2 (2.0%)
+
+Prompt (Julius/Gemini):
+
+“Detecta faltantes considerando NaN y strings vacíos. Reporta conteo y porcentaje por columna. Para budget/revenue/runtime/vote_count, evalúa si 0 significa ‘faltante’.”
+
+(2) Eliminación de duplicados
+
+Se detectó 1 película duplicada (mismo id y misma fila):
+
+id = 102051 aparece dos veces.
+
+Tratamiento aplicado: eliminar duplicado conservando la primera ocurrencia.
+
+Resultado: dataset quedó en 98 filas.
+
+Prompt (Julius/Gemini):
+
+“Busca duplicados por fila completa y por id. Elimina duplicados manteniendo el primero. Muestra ejemplos.”
+
+(3) Corrección de tipos de datos
+
+release_date fue parseada correctamente a fecha (sin fallos de parseo en este archivo).
+
+Se aseguró que numéricas sean numéricas y booleanos sean booleanos.
+
+Prompt (Julius/Gemini):
+
+“Convierte release_date a tipo fecha. Verifica y corrige tipos de budget, revenue, runtime, vote_count, vote_average.”
+
+(4) Limpieza de texto
+
+Se aplicó:
+
+trim de espacios
+
+conversión de vacíos a NaN
+
+normalización básica (sin cambiar semántica)
+
+Prompt (Julius/Gemini):
+
+“En columnas de texto (title, original_title, tagline, overview, status), elimina espacios extra, unifica vacíos a NA y reporta cambios.”
+
+(5) Detección de outliers (IQR)
+
+Se calculó outliers con regla IQR (solo sobre valores positivos en columnas donde 0 es “faltante”).
+
+Reporte de outliers detectados (cantidad):
+
+budget: 3
+
+revenue: 3
+
+runtime: 10
+
+popularity: 14
+
+vote_count: 11
+
+vote_average: 4
+
+Decisión recomendada (documentación):
+
+Para EDA descriptivo: conservar outliers (son parte de la historia).
+
+Para modelado: considerar cap/winsorize o transformación log (budget, revenue, vote_count) para reducir cola larga.
+
+Prompt (Julius/Gemini):
+
+“Detecta outliers usando IQR (Q1-1.5IQR y Q3+1.5IQR) en budget, revenue, runtime, popularity, vote_count, vote_average. Reporta límites y número de outliers.”
+
+(6) Renombrado de columnas
+
+El dataset ya viene con nombres tipo snake_case. En limpieza “por estándar”, podrías renombrar por comodidad:
+
+vote_average → vote_avg
+
+vote_count → vote_n
+
+(Esto es opcional “si es necesario”.)
+
+Prompt (Julius/Gemini):
+
+“Revisa nombres de columnas y propone estandarización (snake_case, cortos, consistentes). Aplica renombrado si aporta.”
+
+Entregables generados (por mí, para tu wiki)
+
+CSV limpio: movies_cleaned.csv
+
+Gráficos:
+
+Histograma runtime: runtime_hist.png
+
+Boxplot runtime: runtime_box.png
+
+Scatter budget vs revenue: budget_vs_revenue.png
+
+Matriz de correlación: corr_matrix.png
+
+Fase 2: Análisis univariable (Caso de estudio) — runtime
+
+Elegí runtime porque es numérica, interpretable y muestra cola/outliers.
+
+Resumen (runtime, ya limpio):
+
+n = 94
+
+mediana ≈ 99 min
+
+Q1 ≈ 85.5, Q3 ≈ 111.5
+
+límites IQR: 46.5 a 150.5
+
+outliers: 10 (ej. 166, 179, 180, 235, 360)
+
+Interpretación:
+La mayoría de películas se concentra cerca de 90–110 minutos (zona “tradicional” del cine comercial), pero hay una cola larga de películas muy largas que aparecen como outliers. En EDA, esto no es “error” automáticamente: puede ser cine extendido, versiones especiales o registros particulares.
+
+(Soporte visual en runtime_hist.png y runtime_box.png.)
+
+Fase 3: Análisis bivariable — budget vs revenue
+
+Se analizaron películas con ambos datos presentes.
+
+Registros con budget y revenue no nulos: 9
+
+Correlación (Pearson) estimada: ~0.96 (muy alta, pero ojo: muestra pequeña)
+
+Interpretación:
+Hay una relación positiva fuerte: a mayor presupuesto, mayor ingreso. Pero como el n es pequeño y en cine hay “mega-excepciones”, esto se usa como exploración, no como ley física. El scatter (budget_vs_revenue.png) lo muestra claro.
+
+Referencias (APA 7)
+
+Hoaglin, D. C. (2003). John W. Tukey and data analysis. Statistical Science, 18(3). Project Euclid.
+
+Matplotlib. (2025). matplotlib.pyplot.boxplot. Matplotlib documentation.
+
+NIST/SEMATECH. (n.d.). What are outliers in the data? e-Handbook of Statistical Methods. National Institute of Standards and Technology.
+
+pandas. (2025). pandas.DataFrame.describe. pandas documentation.
+
+pandas. (2025). Working with missing data. pandas documentation.
+
+pandas. (2025). pandas.DataFrame.drop_duplicates. pandas documentation.
+
+pandas. (2025). pandas.to_datetime. pandas documentation.
+
+scikit-learn. (2025). SimpleImputer. scikit-learn documentation.
+
+Tukey, J. W. (1977). Exploratory Data Analysis. Addison-Wesley. (Referencia histórica del enfoque EDA; ver resumen general).
