@@ -1,1 +1,153 @@
-1. Definición del Análisis Exploratorio de Datos (EDA)El Análisis Exploratorio de Datos (EDA) es una filosofía y un conjunto de técnicas utilizadas para analizar conjuntos de datos y resumir sus características principales, a menudo utilizando métodos visuales. Fue popularizado por el estadístico John Tukey, quien lo comparaba con el trabajo de un detective: antes de condenar (modelar o predecir), primero debes reunir y entender las pruebas (los datos).Importancia:El EDA es crucial porque permite a los analistas entender qué es lo que tienen entre manos antes de aplicar algoritmos complejos. Evita el problema de "Garbage In, Garbage Out" (Si entra basura, sale basura); si alimentas un modelo de IA con datos sucios o mal entendidos, los resultados serán erróneos.Ejemplo Práctico:Imagina una cadena de supermercados. Sin EDA, podrían intentar predecir ventas futuras usando datos crudos. Al hacer EDA, descubren que en el año 2020 las ventas cayeron a cero en abril. Sin notar esto, el modelo pensaría que abril es siempre un mal mes, cuando en realidad fue un evento atípico (pandemia). El EDA revela esta anomalía antes de que dañe el modelo.2. Objetivos del EDAAl realizar un EDA, se persiguen cuatro objetivos fundamentales:Descubrir la estructura subyacente: Entender cuántas variables hay, de qué tipo son (numéricas, categóricas) y cómo se relacionan.Identificar variables importantes y anomalías: Detectar qué factores influyen más en el resultado deseado y encontrar errores o outliers (valores atípicos).Probar hipótesis iniciales: Verificar si las suposiciones del negocio se cumplen (ej. "¿Venden más las tiendas grandes?").Seleccionar el modelo adecuado: La distribución de los datos dictará si se debe usar una regresión lineal, un árbol de decisión o una red neuronal.3. Fases del EDA: Enfoque en Limpieza de DatosAunque el flujo general del EDA incluye la recopilación, la comprensión y la visualización, la Limpieza de Datos (Data Cleaning) es la etapa más crítica y consumidora de tiempo (a menudo el 60-80% del trabajo).A continuación, se detalla cómo se ejecutan estos procesos, documentando las mejores prácticas y estrategias que herramientas de IA o librerías como Pandas (Python) utilizan.A. Detectar y Manejar Valores Faltantes (Missing Values)Los datos nulos pueden romper modelos matemáticos.Detección: Se realiza un escaneo para contar celdas vacías (NaN, null).Estrategias:Eliminación: Si el porcentaje de faltantes es mínimo (<5%) y aleatorio, se pueden borrar esas filas.Imputación: Rellenar los huecos.Media/Promedio: Para datos numéricos con distribución normal.Mediana: Para datos numéricos con valores extremos (más robusta).Moda: Para datos categóricos (el valor más frecuente).Ejemplo: En una base de datos de clientes donde falta la "Edad" de algunos, se puede rellenar con la mediana de edad del resto de clientes para no perder la información de sus compras.B. Eliminar DuplicadosLa unicidad es vital para no sesgar el análisis ponderando incorrectamente ciertos registros.Ejemplo: Un error en el sistema de punto de venta registra la misma transacción dos veces. Si no se elimina, parecerá que se vendió el doble, inflando los ingresos artificialmente.Acción: Se identifican filas idénticas y se mantiene solo la primera ocurrencia.C. Corregir Tipos de Datos (Casting)Los ordenadores necesitan tipos explícitos para calcular.El problema: A menudo, archivos CSV importan números como texto (ej. "1,000" es un string por la coma, no un int). Las fechas suelen entrar como texto "2023-01-01".Solución:Convertir objetos a datetime para poder extraer mes, día o año.Convertir texto a float o integer para operaciones matemáticas.D. Normalizar y Limpiar TextoEstandarizar cadenas de caracteres es esencial para agrupar datos categóricos.Unificación: Convertir todo a minúsculas (lowercase). "Apple", "apple" y "APPLE" deben contar como la misma categoría.Espacios (Trimming): Eliminar espacios en blanco al inicio o final. " Madrid" no es igual a "Madrid".Acción: Usar expresiones regulares (Regex) para limpiar caracteres especiales no deseados.E. Manejo de Valores Atípicos (Outliers)Son datos que se alejan drásticamente del resto. Pueden ser errores o descubrimientos valiosos.Identificación:Método IQR (Rango Intercuartílico): Todo lo que esté 1.5 veces por encima del tercer cuartil o por debajo del primero.Diagramas de Caja (Boxplots): Visualizan estos puntos claramente.Decisión:¿Es un error? (Ej. Edad = 200 años). Eliminar o corregir.¿Es real? (Ej. El salario de Elon Musk en una tabla de sueldos). Mantener, pero quizás tratarlo por separado o usar logaritmos para suavizar su impacto.F. Renombrar ColumnasFacilita la codificación y la lectura.Estandarización: Se prefiere el formato snake_case (todo minúsculas separado por guiones bajos) y nombres descriptivos.Ejemplo: Cambiar Vtas_Tot_2023 ($) (difícil de escribir y con caracteres especiales) por ventas_totales_2023.4. Herramientas del EDA: Estadística Descriptiva y VisualizaciónUna vez los datos están limpios, utilizamos matemáticas y gráficos para entenderlos.Estadística DescriptivaNos da un resumen numérico de los datos.1. Medidas de Tendencia CentralIndican dónde se agrupa la mayoría de los datos.Media ($\mu$): El promedio aritmético. Es sensible a outliers.Mediana: El valor central cuando los datos están ordenados. No le afectan los outliers.Moda: El valor que más se repite. Útil para datos categóricos.2. Medidas de DispersiónIndican qué tan esparcidos o variables son los datos.Desviación Estándar ($\sigma$): Mide cuánto se alejan, en promedio, los datos de la media. Una $\sigma$ alta indica datos muy volátiles.Varianza ($\sigma^2$): El cuadrado de la desviación estándar.Rango Intercuartílico (IQR): La diferencia entre el percentil 75 ($Q3$) y el percentil 25 ($Q1$). Mide la dispersión del 50% central de los datos.$$IQR = Q3 - Q1$$
+1. Definición del Análisis Exploratorio de Datos (EDA)
+
+El Análisis Exploratorio de Datos (EDA) es una filosofía y un conjunto de técnicas utilizadas para analizar conjuntos de datos y resumir sus características principales, generalmente mediante métodos visuales. Fue popularizado por el estadístico John Tukey, quien comparaba el EDA con el trabajo de un detective: antes de condenar (modelar o predecir), primero se deben reunir y comprender las pruebas (los datos).
+
+Importancia
+
+El EDA es crucial porque permite a los analistas comprender la naturaleza de los datos antes de aplicar algoritmos complejos. Ayuda a evitar el problema conocido como “Garbage In, Garbage Out”, donde datos sucios o mal interpretados generan resultados erróneos en modelos estadísticos o de Inteligencia Artificial.
+
+Ejemplo práctico
+
+Imaginemos una cadena de supermercados que desea predecir ventas futuras.
+Sin EDA, se usarían los datos crudos directamente. Al aplicar EDA, se detecta que en abril de 2020 las ventas cayeron a cero. Sin este análisis previo, el modelo asumiría que abril es siempre un mes malo, cuando en realidad se trató de un evento atípico causado por la pandemia. El EDA permite identificar esta anomalía antes de que afecte el modelo predictivo.
+
+2. Objetivos del EDA
+
+Al realizar un EDA se persiguen los siguientes objetivos fundamentales:
+
+Descubrir la estructura subyacente: comprender cuántas variables existen, su tipo (numéricas, categóricas) y sus posibles relaciones.
+
+Identificar variables importantes y anomalías: detectar factores influyentes y valores atípicos que puedan indicar errores o fenómenos relevantes.
+
+Probar hipótesis iniciales: validar suposiciones del negocio o del problema (por ejemplo: “¿las tiendas grandes venden más?”).
+
+Seleccionar el modelo adecuado: la distribución y comportamiento de los datos orienta la elección del modelo (regresión, árboles, redes neuronales, etc.).
+
+3. Fases del EDA — Enfoque en Limpieza de Datos
+
+Aunque el EDA incluye recopilación, comprensión y visualización, la Limpieza de Datos (Data Cleaning) es la etapa más crítica y demandante, representando entre el 60% y 80% del tiempo total del análisis.
+
+A continuación, se describen los principales procesos utilizados, siguiendo buenas prácticas aplicadas por librerías como Pandas y herramientas de IA.
+
+A. Detección y manejo de valores faltantes (Missing Values)
+
+Los valores nulos pueden provocar errores en cálculos y modelos.
+
+Detección
+
+Escaneo del dataset para identificar valores NaN o null.
+
+Estrategias
+
+Eliminación: cuando el porcentaje de valores faltantes es bajo (<5%) y aleatorio.
+
+Imputación:
+
+Media: para datos numéricos con distribución normal.
+
+Mediana: más robusta ante valores extremos.
+
+Moda: para variables categóricas.
+
+Ejemplo:
+Si en una base de clientes falta la edad de algunos registros, se puede imputar con la mediana para conservar información útil sobre sus compras.
+
+B. Eliminación de duplicados
+
+La unicidad de los registros es esencial para evitar sesgos.
+
+Ejemplo:
+Si una transacción se registra dos veces por error, los ingresos aparecerán inflados artificialmente.
+
+Acción:
+
+Identificar filas duplicadas y conservar solo una ocurrencia.
+
+C. Corrección de tipos de datos (Casting)
+
+Los sistemas requieren tipos de datos explícitos para operar correctamente.
+
+Problemas comunes
+
+Números importados como texto ("1,000").
+
+Fechas almacenadas como cadenas ("2023-01-01").
+
+Solución
+
+Convertir fechas a tipo datetime.
+
+Convertir texto numérico a int o float.
+
+D. Normalización y limpieza de texto
+
+Permite agrupar correctamente datos categóricos.
+
+Acciones
+
+Unificación: convertir texto a minúsculas.
+
+Eliminación de espacios: remover espacios al inicio o final.
+
+Limpieza avanzada: uso de expresiones regulares para eliminar caracteres especiales.
+
+E. Manejo de valores atípicos (Outliers)
+
+Son valores que se alejan significativamente del resto.
+
+Identificación
+
+Método IQR: valores fuera de 1.5 × IQR.
+
+Diagramas de caja (Boxplots).
+
+Decisión
+
+Errores (ej. edad = 200): eliminar o corregir.
+
+Valores reales extremos (ej. ingresos muy altos): conservar y tratar con técnicas como transformaciones logarítmicas.
+
+F. Renombrado de columnas
+
+Facilita la lectura y la programación.
+
+Estandarización
+
+Uso de snake_case.
+
+Nombres claros y descriptivos.
+
+Ejemplo:
+Vtas_Tot_2023 ($) → ventas_totales_2023
+
+4. Herramientas del EDA: Estadística Descriptiva y Visualización
+
+Una vez limpios los datos, se utilizan estadísticas y gráficos para interpretarlos.
+
+Estadística Descriptiva
+1. Medidas de tendencia central
+
+Media (μ): promedio aritmético (sensible a outliers).
+
+Mediana: valor central, robusto.
+
+Moda: valor más frecuente.
+
+2. Medidas de dispersión
+
+Desviación estándar (σ): variabilidad respecto a la media.
+
+Varianza (σ²): cuadrado de la desviación estándar.
+
+Rango intercuartílico (IQR): dispersión del 50% central de los datos.
+
+𝐼
+𝑄
+𝑅
+=
+𝑄
+3
+−
+𝑄
+1
+IQR=Q3−Q1
